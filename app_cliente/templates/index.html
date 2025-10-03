@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestros Clientes</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        h1 {
+            color: #0056b3;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .cliente-card {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .cliente-card h2 {
+            color: #333;
+            margin-top: 0;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+        .cliente-card p {
+            margin: 5px 0;
+        }
+        .cliente-card span {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Datos de Clientes de la empresa Caffenio Andrea montoya</h1>
+
+    {% if clientes %}
+        {% for cliente in clientes %}
+            <div class="cliente-card">
+                <h2>{{ cliente.nombre }}</h2>
+                <p><span>Email:</span> {{ cliente.email }}</p>
+                <p><span>Teléfono:</span> {{ cliente.telefono }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No hay clientes disponibles en este momento.</p>
+    {% endif %}
+
+    <p style="text-align: center; margin-top: 30px; color: #666;">¡Gracias por visitar nuestra página de clientes!</p>
+</body>
+</html>
